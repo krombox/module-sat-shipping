@@ -1,0 +1,41 @@
+<?php declare(strict_types=1);
+
+use Krombox\SatShipping\Block\Adminhtml\System\Config\Header;
+use Magento\Framework\Escaper;
+
+/**
+ * @var Header $block
+ * @var Escaper $escaper
+ */
+?>
+<tr id="row_<?= $escaper->escapeHtmlAttr($block->getElementHtmlId()) ?>">
+    <td colspan="4">
+        <div class="satshipping-config-header">
+            <div class="satshipping-config-header__logo">
+                <a href="https://www.sat.ua" target="_blank" rel="noopener noreferrer">
+                    <img src="<?= $escaper->escapeUrl($block->getLogoUrl()) ?>"
+                         alt="<?= $escaper->escapeHtmlAttr((string)__('SAT')) ?>"
+                         width="174"
+                         height="44"/>
+                </a>
+            </div>
+            <div class="satshipping-config-header__content">
+                <p class="satshipping-config-header__description">
+                    <?= $escaper->escapeHtml(__('SAT shipping carrier integration')) ?>
+                </p>
+                <p class="satshipping-config-header__meta">
+                    <?= $escaper->escapeHtml(__('Developed by')) ?>
+                    <a href="https://www.linkedin.com/in/roman-kapustian/"
+                       target="_blank"
+                       rel="noopener noreferrer">Roman Kapustian</a>
+                    &middot;
+                    <a href="mailto:ikrombox@gmail.com">ikrombox@gmail.com</a>
+                    &middot;
+                    <a href="https://github.com/krombox/module-sat-shipping"
+                       target="_blank"
+                       rel="noopener noreferrer">GitHub</a>
+                </p>
+            </div>
+        </div>
+    </td>
+</tr>

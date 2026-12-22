@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Webapi:etc/webapi.xsd">
+    <route url="/V1/carts/mine/satshipping/details" method="POST">
+        <service class="Krombox\SatShipping\Api\ShippingDetailsManagementInterface" method="save"/>
+        <resources>
+            <resource ref="self"/>
+        </resources>
+        <data>
+            <parameter name="cartId" force="true">%cart_id%</parameter>
+        </data>
+    </route>
+    <route url="/V1/guest-carts/:cartId/satshipping/details" method="POST">
+        <service class="Krombox\SatShipping\Api\GuestShippingDetailsManagementInterface" method="save"/>
+        <resources>
+            <resource ref="anonymous"/>
+        </resources>
+    </route>
+    <route url="/V1/satshipping/cities" method="GET">
+        <service class="Krombox\SatShipping\Api\CitySearchInterface" method="search"/>
+        <resources>
+            <resource ref="anonymous"/>
+        </resources>
+    </route>
+    <route url="/V1/satshipping/cities/resolve" method="GET">
+        <service class="Krombox\SatShipping\Api\CitySearchInterface" method="resolve"/>
+        <resources>
+            <resource ref="anonymous"/>
+        </resources>
+    </route>
+    <route url="/V1/satshipping/cities/:cityRef/branches" method="GET">
+        <service class="Krombox\SatShipping\Api\BranchSearchInterface" method="getByCityRef"/>
+        <resources>
+            <resource ref="anonymous"/>
+        </resources>
+    </route>
+</routes>

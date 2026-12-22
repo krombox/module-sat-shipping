@@ -1,0 +1,219 @@
+<?xml version="1.0"?>
+
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <section id="carriers" type="text" sortOrder="320" showInDefault="1" showInWebsite="1" showInStore="1">
+            <group id="satshipping" translate="label" type="text" sortOrder="15" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>SAT</label>
+                <fieldset_css>satshipping-config-section</fieldset_css>
+
+                <field id="header" sortOrder="1" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <frontend_model>Krombox\SatShipping\Block\Adminhtml\System\Config\Header</frontend_model>
+                </field>
+
+                <field id="active" translate="label" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" canRestore="1">
+                    <label>Enabled</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="title" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Carrier Title</label>
+                </field>
+                <field id="sort_order" translate="label" type="text" sortOrder="90" showInDefault="1" showInWebsite="1">
+                    <label>Sort Order</label>
+                    <validate>validate-number validate-zero-or-greater</validate>
+                </field>
+
+                <group id="api" translate="label" type="text" sortOrder="100" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>API &amp; Directory Sync</label>
+                    <field id="mode" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                        <label>Mode</label>
+                        <config_path>carriers/satshipping/api_mode</config_path>
+                        <source_model>Krombox\SatShipping\Model\Config\Source\ApiMode</source_model>
+                        <comment>Re-run directory sync (krombox:satshipping:sync) after switching between Sandbox and Production.</comment>
+                    </field>
+                    <field id="key" translate="label comment" type="obscure" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                        <label>API Key</label>
+                        <config_path>carriers/satshipping/api_key</config_path>
+                        <backend_model>Magento\Config\Model\Config\Backend\Encrypted</backend_model>
+                        <comment><![CDATA[Optional in Sandbox mode (falls back to devApiKey when empty). Required in Production mode — register at <a href="https://cabinet.sat.ua/" target="_blank" rel="noopener noreferrer">cabinet.sat.ua</a>.]]></comment>
+                    </field>
+                    <field id="cargo_type" translate="label comment" type="select" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                        <label>Default Cargo Type</label>
+                        <config_path>carriers/satshipping/cargo_type</config_path>
+                        <source_model>Krombox\SatShipping\Model\Config\Source\CargoType</source_model>
+                        <comment>Default SAT cargo type used for rate calculation and waybill creation. Only standard parcels (Базовый) are currently supported.</comment>
+                    </field>
+                    <field id="payer_type" translate="label comment" type="select" sortOrder="35" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                        <label>Delivery Payer</label>
+                        <config_path>carriers/satshipping/payer_type</config_path>
+                        <source_model>Krombox\SatShipping\Model\Config\Source\PayerType</source_model>
+                        <comment>If Recipient is selected, checkout shows 0.00 with a "delivery paid on receipt" note and order totals exclude shipping.</comment>
+                    </field>
+                    <field id="label_size" translate="label comment" type="select" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                        <label>Shipping Label Size</label>
+                        <config_path>carriers/satshipping/label_size</config_path>
+                        <source_model>Krombox\SatShipping\Model\Config\Source\LabelSize</source_model>
+                        <comment>Sticker size for printed SAT shipping labels.</comment>
+                    </field>
+                    <field id="sync_enabled" translate="label comment" type="select" sortOrder="50" showInDefault="1" showInWebsite="0" showInStore="0" canRestore="1">
+                        <label>Enable Scheduled Directory Sync</label>
+                        <config_path>carriers/satshipping/sync_enabled</config_path>
+                        <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                        <comment>Sync SAT branches and cities daily via cron.</comment>
+                    </field>
+                    <field id="debug" translate="label comment" type="select" sortOrder="60" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                        <label>Debug Mode</label>
+                        <config_path>carriers/satshipping/debug</config_path>
+                        <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                        <comment>Log SAT API requests and responses to var/log/krombox_satshipping.log (API keys are excluded).</comment>
+                    </field>
+                </group>
+
+                <group id="package" translate="label" type="text" sortOrder="105" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Package &amp; Dimensions</label>
+                    <field id="default_weight" translate="label comment" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                        <label>Default Parcel Weight, kg</label>
+                        <config_path>carriers/satshipping/default_weight</config_path>
+                        <validate>validate-greater-than-zero</validate>
+                        <comment>Used when a product or cart has no weight.</comment>
+                    </field>
+                    <field id="dimension_length_attribute" translate="label" type="select" sortOrder="20" showInDefault="1">
+                        <label>Length Attribute, cm</label>
+                        <config_path>carriers/satshipping/dimension_length_attribute</config_path>
+                        <source_model>Krombox\SatShipping\Model\Config\Source\ProductAttribute</source_model>
+                    </field>
+                    <field id="dimension_width_attribute" translate="label" type="select" sortOrder="30" showInDefault="1">
+                        <label>Width Attribute, cm</label>
+                        <config_path>carriers/satshipping/dimension_width_attribute</config_path>
+                        <source_model>Krombox\SatShipping\Model\Config\Source\ProductAttribute</source_model>
+                    </field>
+                    <field id="dimension_height_attribute" translate="label comment" type="select" sortOrder="40" showInDefault="1">
+                        <label>Height Attribute, cm</label>
+                        <config_path>carriers/satshipping/dimension_height_attribute</config_path>
+                        <source_model>Krombox\SatShipping\Model\Config\Source\ProductAttribute</source_model>
+                        <comment>Map all three attributes to send product dimensions (in cm) to SAT for rate calculation. Partial dimensions are ignored by SAT.</comment>
+                    </field>
+                </group>
+
+                <group id="sender" translate="label" type="text" sortOrder="110" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Sender Settings</label>
+                    <field id="send_from" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="0" showInStore="0" canRestore="1">
+                        <label>Send From</label>
+                        <config_path>carriers/satshipping/sender_send_from</config_path>
+                        <source_model>Krombox\SatShipping\Model\Config\Source\SendFrom</source_model>
+                        <comment>Choose whether parcels are dispatched from a SAT branch or picked up from your door address.</comment>
+                    </field>
+                    <field id="city" translate="label comment" type="text" sortOrder="20" showInDefault="1" showInWebsite="0" showInStore="0">
+                        <label>Sender City</label>
+                        <config_path>carriers/satshipping/sender_city</config_path>
+                        <frontend_model>Krombox\SatShipping\Block\Adminhtml\System\Config\SenderCity</frontend_model>
+                        <comment>Search and select sender city from the synced SAT directory.</comment>
+                    </field>
+                    <field id="branch" translate="label comment" type="text" sortOrder="30" showInDefault="1" showInWebsite="0" showInStore="0">
+                        <label>Sender Branch</label>
+                        <config_path>carriers/satshipping/sender_branch</config_path>
+                        <frontend_model>Krombox\SatShipping\Block\Adminhtml\System\Config\SenderBranch</frontend_model>
+                        <comment>SAT branch in the selected sender city from which shipments are dispatched.</comment>
+                        <depends>
+                            <field id="send_from">branch</field>
+                            <field id="city" negative="1"/>
+                        </depends>
+                    </field>
+                    <field id="address" translate="label comment" type="text" sortOrder="40" showInDefault="1" showInWebsite="0" showInStore="0">
+                        <label>Sender Address</label>
+                        <config_path>carriers/satshipping/sender_address</config_path>
+                        <comment>Street, building, and office/apartment for courier pickup.</comment>
+                        <depends>
+                            <field id="send_from">doors</field>
+                            <field id="city" negative="1"/>
+                        </depends>
+                    </field>
+                </group>
+
+                <group id="branch" translate="label" type="text" sortOrder="120" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Branch Delivery Method</label>
+                    <field id="enabled" translate="label" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                        <label>Enabled</label>
+                        <config_path>carriers/satshipping/branch_enabled</config_path>
+                        <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    </field>
+                    <field id="title" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                        <label>Method Title</label>
+                        <config_path>carriers/satshipping/branch_title</config_path>
+                        <depends>
+                            <field id="enabled">1</field>
+                        </depends>
+                    </field>
+                    <field id="calculation_mode" translate="label" type="select" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                        <label>Calculation Mode</label>
+                        <config_path>carriers/satshipping/branch_calculation_mode</config_path>
+                        <source_model>Krombox\SatShipping\Model\Config\Source\CalculationMode</source_model>
+                        <depends>
+                            <field id="enabled">1</field>
+                        </depends>
+                    </field>
+                    <field id="fixed_price" translate="label" type="text" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                        <label>Fixed Price</label>
+                        <config_path>carriers/satshipping/branch_fixed_price</config_path>
+                        <validate>validate-number validate-zero-or-greater</validate>
+                        <depends>
+                            <field id="enabled">1</field>
+                            <field id="calculation_mode">fixed</field>
+                        </depends>
+                    </field>
+                    <field id="free_shipping_threshold" translate="label comment" type="text" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                        <label>Free Shipping Threshold</label>
+                        <config_path>carriers/satshipping/branch_free_shipping_threshold</config_path>
+                        <validate>validate-number validate-zero-or-greater</validate>
+                        <comment>Order subtotal (after discounts) above which delivery is free. Leave empty or 0 to disable.</comment>
+                        <depends>
+                            <field id="enabled">1</field>
+                        </depends>
+                    </field>
+                </group>
+
+                <group id="doors" translate="label" type="text" sortOrder="130" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Door Delivery Method</label>
+                    <field id="enabled" translate="label" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                        <label>Enabled</label>
+                        <config_path>carriers/satshipping/doors_enabled</config_path>
+                        <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    </field>
+                    <field id="title" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                        <label>Method Title</label>
+                        <config_path>carriers/satshipping/doors_title</config_path>
+                        <depends>
+                            <field id="enabled">1</field>
+                        </depends>
+                    </field>
+                    <field id="calculation_mode" translate="label" type="select" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                        <label>Calculation Mode</label>
+                        <config_path>carriers/satshipping/doors_calculation_mode</config_path>
+                        <source_model>Krombox\SatShipping\Model\Config\Source\CalculationMode</source_model>
+                        <depends>
+                            <field id="enabled">1</field>
+                        </depends>
+                    </field>
+                    <field id="fixed_price" translate="label" type="text" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                        <label>Fixed Price</label>
+                        <config_path>carriers/satshipping/doors_fixed_price</config_path>
+                        <validate>validate-number validate-zero-or-greater</validate>
+                        <depends>
+                            <field id="enabled">1</field>
+                            <field id="calculation_mode">fixed</field>
+                        </depends>
+                    </field>
+                    <field id="free_shipping_threshold" translate="label comment" type="text" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                        <label>Free Shipping Threshold</label>
+                        <config_path>carriers/satshipping/doors_free_shipping_threshold</config_path>
+                        <validate>validate-number validate-zero-or-greater</validate>
+                        <comment>Order subtotal (after discounts) above which delivery is free. Leave empty or 0 to disable.</comment>
+                        <depends>
+                            <field id="enabled">1</field>
+                        </depends>
+                    </field>
+                </group>
+            </group>
+        </section>
+    </system>
+</config>

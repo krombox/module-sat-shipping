@@ -1,0 +1,47 @@
+.section-config.satshipping-config-section > .entry-edit-head > a::after {
+    background: url('../images/sat-logo.svg') no-repeat center / contain;
+    content: '';
+    display: inline-block;
+    height: 24px;
+    margin-left: 8px;
+    vertical-align: middle;
+    width: 24px;
+}
+
+.satshipping-config-header {
+    align-items: center;
+    background: #ffffff;
+    border: 1px solid #e3e3e3;
+    border-radius: 2px;
+    display: flex;
+    flex-direction: row-reverse;
+    flex-wrap: wrap;
+    gap: 16px 20px;
+    justify-content: space-between;
+    margin: 0 0 16px;
+    padding: 16px 20px;
+}
+
+.satshipping-config-header__logo {
+    flex: 0 0 auto;
+}
+
+.satshipping-config-header__logo img {
+    display: block;
+    height: auto;
+    max-width: 100%;
+    width: 174px;
+}
+
+.satshipping-config-header__description {
+    color: #41362f;
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin: 0 0 4px;
+}
+
+.satshipping-config-header__meta {
+    color: #666666;
+    font-size: 1.3rem;
+    margin: 0;
+}

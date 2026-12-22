@@ -1,0 +1,15 @@
+<!-- ko if: isVisible() -->
+<div class="sat-shipping-info">
+    <!-- ko if: getRecipientName() -->
+    <span class="sat-shipping-info-recipient" data-bind="text: getRecipientName()"></span><br>
+    <!-- /ko -->
+    <strong class="sat-shipping-info-label" data-bind="text: getInfoLabel()"></strong>:
+    <span class="sat-shipping-info-value" data-bind="text: getInfoValue()"></span>
+    <!-- ko if: getCityName() -->
+    <br><span class="sat-shipping-info-city" data-bind="text: getCityName()"></span>
+    <!-- /ko -->
+    <!-- ko if: getTelephone() -->
+    <br><a class="sat-shipping-info-telephone" data-bind="attr: {href: 'tel:' + getTelephone()}, text: getTelephone()"></a>
+    <!-- /ko -->
+</div>
+<!-- /ko -->

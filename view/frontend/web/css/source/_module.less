@@ -1,0 +1,232 @@
+//
+//  SAT Shipping - Checkout & ui-select frontend styles
+//  _____________________________________________
+
+& when (@media-common = true) {
+    .satshipping {
+        margin: @indent__base 0;
+
+        .field {
+            margin-bottom: @indent__s;
+
+            &:last-child {
+                margin-bottom: 0;
+            }
+        }
+    }
+
+    .sat-shipping-info {
+        background: @color-gray-light01;
+        border-left: 3px solid @focus__color;
+        margin-top: @indent__s;
+        padding: 6px 10px;
+
+        .sat-shipping-info-label {
+            font-weight: @font-weight__semibold;
+        }
+    }
+
+    .satshipping-city,
+    .satshipping-branch {
+        .admin__action-multiselect-wrap {
+            outline: none;
+            position: relative;
+            width: 100%;
+
+            &:focus {
+                .action-select.admin__action-multiselect {
+                    box-shadow: @focus__box-shadow;
+                }
+            }
+        }
+
+        .action-select.admin__action-multiselect {
+            background: @select__background;
+            border: @select__border;
+            border-radius: @select__border-radius;
+            box-sizing: border-box;
+            cursor: pointer;
+            font-family: @select__font-family;
+            font-size: @select__font-size;
+            line-height: @select__line-height;
+            min-height: @select__height;
+            padding: 5px 32px 5px 10px;
+            position: relative;
+            user-select: none;
+            width: 100%;
+
+            &::after {
+                border-left: 5px solid transparent;
+                border-right: 5px solid transparent;
+                border-top: 5px solid @text__color;
+                content: '';
+                height: 0;
+                margin-top: -2px;
+                position: absolute;
+                right: 12px;
+                top: 50%;
+                width: 0;
+            }
+
+            &._active {
+                border-color: @focus__color;
+
+                &::after {
+                    transform: rotate(180deg);
+                }
+            }
+
+            > .action-close {
+                display: none;
+            }
+        }
+
+        &._error {
+            .action-select.admin__action-multiselect {
+                border-color: @form-element-validation__border-error;
+            }
+        }
+
+        &._disabled {
+            .action-select.admin__action-multiselect {
+                background: @select__disabled__background;
+                cursor: not-allowed;
+                opacity: @select__disabled__opacity;
+            }
+        }
+
+        .admin__action-multiselect-text {
+            line-height: 20px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .action-menu {
+            background: @color-white;
+            border: 1px solid @form-element-input__border-color;
+            border-radius: 0 0 @select__border-radius @select__border-radius;
+            border-top: 0;
+            box-shadow: 0 3px 6px rgba(0, 0, 0, .15);
+            box-sizing: border-box;
+            display: none;
+            left: 0;
+            position: absolute;
+            right: 0;
+            top: 100%;
+            z-index: 500;
+
+            &._active {
+                display: block;
+            }
+        }
+
+        .admin__action-multiselect-search-wrap {
+            border-bottom: 1px solid @border-color__base;
+            padding: 8px;
+            position: relative;
+        }
+
+        .admin__action-multiselect-search {
+            box-sizing: border-box;
+            width: 100%;
+        }
+
+        .admin__action-multiselect-search-label {
+            display: none;
+        }
+
+        .admin__action-multiselect-empty-area {
+            color: @color-gray60;
+            padding: 8px 12px;
+
+            ul {
+                list-style: none;
+                margin: 0;
+                padding: 0;
+            }
+        }
+
+        .admin__action-multiselect-menu-inner {
+            list-style: none;
+            margin: 0;
+            max-height: 240px;
+            overflow-y: auto;
+            padding: 0;
+        }
+
+        .admin__action-multiselect-menu-inner-item {
+            margin: 0;
+        }
+
+        .action-menu-item {
+            cursor: pointer;
+            padding: 8px 12px;
+
+            &:hover,
+            &._hover {
+                background: @color-gray-light01;
+            }
+
+            &._selected {
+                background: fade(@focus__color, 12%);
+                font-weight: @font-weight__semibold;
+            }
+
+            &._unclickable {
+                color: @color-gray60;
+                cursor: not-allowed;
+                opacity: @select__disabled__opacity;
+
+                &:hover,
+                &._hover {
+                    background: transparent;
+                }
+
+                .admin__action-multiselect-label {
+                    cursor: not-allowed;
+                }
+            }
+        }
+
+        .admin__action-multiselect-label {
+            cursor: pointer;
+            display: block;
+            font-weight: inherit;
+            margin: 0;
+        }
+
+        .admin__data-grid-loading-mask {
+            align-items: center;
+            background: rgba(255, 255, 255, .75);
+            bottom: 0;
+            display: flex;
+            justify-content: center;
+            left: 0;
+            position: absolute;
+            right: 0;
+            top: 0;
+            z-index: 10;
+
+            .spinner {
+                animation: satshipping-spin .7s linear infinite;
+                border: 2px solid @border-color__base;
+                border-radius: 50%;
+                border-top-color: @focus__color;
+                height: 20px;
+                width: 20px;
+
+                span {
+                    display: none;
+                }
+            }
+        }
+    }
+
+    @keyframes satshipping-spin {
+        to {
+            transform: rotate(360deg);
+        }
+    }
+}
+

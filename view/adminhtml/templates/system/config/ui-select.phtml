@@ -1,0 +1,34 @@
+<?php declare(strict_types=1);
+
+use Krombox\SatShipping\Block\Adminhtml\System\Config\SenderBranch;
+use Krombox\SatShipping\Block\Adminhtml\System\Config\SenderCity;
+use Magento\Framework\Data\Form\Element\AbstractElement;
+use Magento\Framework\Escaper;
+
+/**
+ * @var SenderCity|SenderBranch $block
+ * @var Escaper $escaper
+ */
+/** @var AbstractElement $element */
+$element = $block->getElement();
+$scope = $block->getComponentScope();
+$isDisabled = (bool)$element->getData('disabled');
+$cssClass = trim((string)$element->getData('class'));
+?>
+<input type="hidden"
+       id="<?= $escaper->escapeHtmlAttr((string)$element->getHtmlId()) ?>"
+       name="<?= $escaper->escapeHtmlAttr((string)$element->getName()) ?>"
+       value="<?= $escaper->escapeHtmlAttr((string)$element->getValue()) ?>"
+    <?php if ($cssClass !== ''): ?>
+       class="<?= $escaper->escapeHtmlAttr($cssClass) ?>"
+    <?php endif; ?>
+    <?php if ($isDisabled): ?>
+       disabled="disabled"
+    <?php endif; ?>
+/>
+<div class="satshipping-admin-select" data-bind="scope: '<?= $escaper->escapeHtmlAttr($scope) ?>'">
+    <!-- ko template: getTemplate() --><!-- /ko -->
+</div>
+<script type="text/x-magento-init">
+    <?= /* @noEscape */ $block->getJsLayout() ?>
+</script>

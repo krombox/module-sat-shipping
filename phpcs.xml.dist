@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<ruleset name="Krombox_SatShipping">
+    <config name="testVersion" value="8.2-"/>
+    <rule ref="Magento2">
+        <exclude name="PHPCompatibility.Classes.NewReadonlyClasses"/>
+    </rule>
+    <file>.</file>
+    <exclude-pattern>vendor/*</exclude-pattern>
+</ruleset>

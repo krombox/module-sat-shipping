@@ -1,0 +1,43 @@
+<?xml version="1.0"?>
+
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <carriers>
+            <satshipping>
+                <active>0</active>
+                <sallowspecific>1</sallowspecific>
+                <specificcountry>UA</specificcountry>
+                <model>Krombox\SatShipping\Model\Carrier\SatShipping</model>
+                <title>SAT</title>
+                <api_mode>sandbox</api_mode>
+                <api_key/>
+                <cargo_type>Базовый</cargo_type>
+                <!-- побутові товари -->
+                <cargo_description>273d0fc9-51d6-4580-9755-1e04e54f8f1c</cargo_description>
+                <default_weight>1</default_weight>
+                <dimension_length_attribute/>
+                <dimension_width_attribute/>
+                <dimension_height_attribute/>
+                <payer_type>Отправитель</payer_type>
+                <payment_method>Cash</payment_method>
+                <label_size>100x100</label_size>
+                <sync_enabled>1</sync_enabled>
+                <debug>0</debug>
+                <sender_send_from>branch</sender_send_from>
+                <sender_city/>
+                <sender_branch/>
+                <sender_address/>
+                <branch_enabled>1</branch_enabled>
+                <branch_title>Branch</branch_title>
+                <branch_calculation_mode>dynamic</branch_calculation_mode>
+                <branch_fixed_price>0</branch_fixed_price>
+                <branch_free_shipping_threshold/>
+                <doors_enabled>1</doors_enabled>
+                <doors_title>Door Delivery</doors_title>
+                <doors_calculation_mode>dynamic</doors_calculation_mode>
+                <doors_fixed_price>0</doors_fixed_price>
+                <doors_free_shipping_threshold/>
+            </satshipping>
+        </carriers>
+    </default>
+</config>

@@ -1,0 +1,205 @@
+<?xml version="1.0"?>
+
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <preference for="Krombox\SatShipping\Api\ClientInterface" type="Krombox\SatShipping\Model\Api\Client"/>
+    <preference for="Krombox\SatShipping\Api\Data\CityInterface" type="Krombox\SatShipping\Model\City"/>
+    <preference for="Krombox\SatShipping\Api\Data\CityOptionInterface" type="Krombox\SatShipping\Model\City"/>
+    <preference for="Krombox\SatShipping\Api\Data\BranchInterface" type="Krombox\SatShipping\Model\Branch"/>
+    <preference for="Krombox\SatShipping\Api\Data\BranchOptionInterface" type="Krombox\SatShipping\Model\Branch"/>
+    <preference for="Krombox\SatShipping\Api\Data\Request\BranchRequestInterface" type="Krombox\SatShipping\Model\Api\Request\BranchRequest"/>
+    <preference for="Krombox\SatShipping\Api\Data\Request\TownRequestInterface" type="Krombox\SatShipping\Model\Api\Request\TownRequest"/>
+    <preference for="Krombox\SatShipping\Api\Data\Response\BranchResponseInterface" type="Krombox\SatShipping\Model\Api\Response\BranchResponse"/>
+    <preference for="Krombox\SatShipping\Api\Data\Response\TownResponseInterface" type="Krombox\SatShipping\Model\Api\Response\TownResponse"/>
+    <preference for="Krombox\SatShipping\Api\Data\Request\SenderInterface" type="Krombox\SatShipping\Model\Api\Request\Sender"/>
+    <preference for="Krombox\SatShipping\Api\Data\Request\RecipientInterface" type="Krombox\SatShipping\Model\Api\Request\Recipient"/>
+    <preference for="Krombox\SatShipping\Api\Data\Request\CargoUnitInterface" type="Krombox\SatShipping\Model\Api\Request\CargoUnit"/>
+    <preference for="Krombox\SatShipping\Api\Data\Request\CalculateRequestInterface" type="Krombox\SatShipping\Model\Api\Request\CalculateRequest"/>
+    <preference for="Krombox\SatShipping\Api\Data\Request\CounterpartyListRequestInterface" type="Krombox\SatShipping\Model\Api\Request\CounterpartyListRequest"/>
+    <preference for="Krombox\SatShipping\Api\Data\Request\CounterpartySaveRequestInterface" type="Krombox\SatShipping\Model\Api\Request\CounterpartySaveRequest"/>
+    <preference for="Krombox\SatShipping\Api\Data\Response\CounterpartyResponseInterface" type="Krombox\SatShipping\Model\Api\Response\CounterpartyResponse"/>
+    <preference for="Krombox\SatShipping\Api\Data\Request\WaybillRequestInterface" type="Krombox\SatShipping\Model\Api\Request\WaybillRequest"/>
+    <preference for="Krombox\SatShipping\Api\Data\Response\CalculationResponseInterface" type="Krombox\SatShipping\Model\Api\Response\CalculationResponse"/>
+    <preference for="Krombox\SatShipping\Api\Data\Response\WaybillResponseInterface" type="Krombox\SatShipping\Model\Api\Response\WaybillResponse"/>
+    <preference for="Krombox\SatShipping\Api\CityRepositoryInterface" type="Krombox\SatShipping\Model\CityRepository"/>
+    <preference for="Krombox\SatShipping\Api\CitySearchInterface" type="Krombox\SatShipping\Service\CitySearch"/>
+    <preference for="Krombox\SatShipping\Api\BranchRepositoryInterface" type="Krombox\SatShipping\Model\BranchRepository"/>
+    <preference for="Krombox\SatShipping\Api\BranchSearchInterface" type="Krombox\SatShipping\Service\BranchSearch"/>
+    <preference for="Krombox\SatShipping\Api\CargoUnitResolverInterface" type="Krombox\SatShipping\Model\Rate\CargoUnitResolver"/>
+    <preference for="Krombox\SatShipping\Api\Data\ShippingDetailsInterface" type="Krombox\SatShipping\Model\Data\ShippingDetails"/>
+    <preference for="Krombox\SatShipping\Api\ShippingDetailsManagementInterface" type="Krombox\SatShipping\Model\ShippingDetailsManagement"/>
+    <preference for="Krombox\SatShipping\Api\GuestShippingDetailsManagementInterface" type="Krombox\SatShipping\Model\GuestShippingDetailsManagement"/>
+    <type name="Magento\Framework\Console\CommandListInterface">
+        <arguments>
+            <argument name="commands" xsi:type="array">
+                <item name="krombox_satshipping_sync" xsi:type="object">Krombox\SatShipping\Console\Command\SyncDirectoryCommand</item>
+            </argument>
+        </arguments>
+    </type>
+    <type name="Magento\Quote\Model\Quote\Config">
+        <plugin name="krombox_satshipping_add_dimension_attributes" type="Krombox\SatShipping\Plugin\Quote\AddDimensionAttributes"/>
+    </type>
+    <type name="Magento\Quote\Model\Quote\Address\ToOrderAddress">
+        <plugin name="krombox_satshipping_quote_address_to_order_address" type="Krombox\SatShipping\Plugin\Quote\ToOrderAddress"/>
+    </type>
+    <type name="Magento\Checkout\Api\ShippingInformationManagementInterface">
+        <plugin name="krombox_satshipping_apply_address" type="Krombox\SatShipping\Plugin\Quote\ApplySatShippingAddress"/>
+    </type>
+    <virtualType name="Krombox\SatShipping\Model\Checkout\Validator\BranchValidatorPool"
+                 type="Krombox\SatShipping\Model\Checkout\Validator\ValidatorPool">
+        <arguments>
+            <argument name="validators" xsi:type="array">
+                <item name="city" xsi:type="object">Krombox\SatShipping\Model\Checkout\Validator\CityValidator</item>
+                <item name="branch" xsi:type="object">Krombox\SatShipping\Model\Checkout\Validator\BranchValidator</item>
+            </argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Krombox\SatShipping\Model\Checkout\Validator\DoorValidatorPool"
+                 type="Krombox\SatShipping\Model\Checkout\Validator\ValidatorPool">
+        <arguments>
+            <argument name="validators" xsi:type="array">
+                <item name="city" xsi:type="object">Krombox\SatShipping\Model\Checkout\Validator\CityValidator</item>
+                <item name="door_address" xsi:type="object">Krombox\SatShipping\Model\Checkout\Validator\DoorAddressValidator</item>
+            </argument>
+        </arguments>
+    </virtualType>
+    <type name="Krombox\SatShipping\Model\Checkout\Handler\BranchMethodHandler">
+        <arguments>
+            <argument name="validator" xsi:type="object">Krombox\SatShipping\Model\Checkout\Validator\BranchValidatorPool</argument>
+        </arguments>
+    </type>
+    <type name="Krombox\SatShipping\Model\Checkout\Handler\DoorMethodHandler">
+        <arguments>
+            <argument name="validator" xsi:type="object">Krombox\SatShipping\Model\Checkout\Validator\DoorValidatorPool</argument>
+        </arguments>
+    </type>
+    <type name="Krombox\SatShipping\Model\Checkout\Handler\MethodHandlerPool">
+        <arguments>
+            <argument name="handlers" xsi:type="array">
+                <item name="branch" xsi:type="object">Krombox\SatShipping\Model\Checkout\Handler\BranchMethodHandler</item>
+                <item name="doors" xsi:type="object">Krombox\SatShipping\Model\Checkout\Handler\DoorMethodHandler</item>
+            </argument>
+        </arguments>
+    </type>
+    <virtualType name="Krombox\SatShipping\Model\Config\BranchMethodConfig"
+                 type="Krombox\SatShipping\Model\Config\MethodConfig">
+        <arguments>
+            <argument name="code" xsi:type="string">branch</argument>
+            <argument name="defaultTitle" xsi:type="string">Branch</argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Krombox\SatShipping\Model\Config\DoorsMethodConfig"
+                 type="Krombox\SatShipping\Model\Config\MethodConfig">
+        <arguments>
+            <argument name="code" xsi:type="string">doors</argument>
+            <argument name="defaultTitle" xsi:type="string">Door Delivery</argument>
+        </arguments>
+    </virtualType>
+    <type name="Krombox\SatShipping\Model\Carrier\Method\BranchDeliveryMethod">
+        <arguments>
+            <argument name="config" xsi:type="object">Krombox\SatShipping\Model\Config\BranchMethodConfig</argument>
+        </arguments>
+    </type>
+    <type name="Krombox\SatShipping\Model\Carrier\Method\DoorsDeliveryMethod">
+        <arguments>
+            <argument name="config" xsi:type="object">Krombox\SatShipping\Model\Config\DoorsMethodConfig</argument>
+        </arguments>
+    </type>
+    <type name="Krombox\SatShipping\Model\Carrier\Method\DeliveryMethodPool">
+        <arguments>
+            <argument name="methods" xsi:type="array">
+                <item name="branch" xsi:type="object">Krombox\SatShipping\Model\Carrier\Method\BranchDeliveryMethod</item>
+                <item name="doors" xsi:type="object">Krombox\SatShipping\Model\Carrier\Method\DoorsDeliveryMethod</item>
+            </argument>
+        </arguments>
+    </type>
+    <type name="Krombox\SatShipping\Model\Checkout\Validator\MethodValidatorPool">
+        <arguments>
+            <argument name="validators" xsi:type="array">
+                <item name="branch" xsi:type="object">Krombox\SatShipping\Model\Checkout\Validator\BranchValidatorPool</item>
+                <item name="doors" xsi:type="object">Krombox\SatShipping\Model\Checkout\Validator\DoorValidatorPool</item>
+            </argument>
+        </arguments>
+    </type>
+    <type name="Magento\Quote\Model\ValidationRules\QuoteValidationComposite">
+        <arguments>
+            <argument name="validationRules" xsi:type="array">
+                <item name="SatShippingValidationRule" xsi:type="object">Krombox\SatShipping\Model\Quote\ValidationRule\SatShippingValidationRule</item>
+            </argument>
+        </arguments>
+    </type>
+    <virtualType name="Krombox\SatShipping\Logger\Handler"
+                 type="Magento\Framework\Logger\Handler\Base">
+        <arguments>
+            <argument name="fileName" xsi:type="string">/var/log/krombox_satshipping.log</argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Krombox\SatShipping\Logger\Logger"
+                 type="Magento\Framework\Logger\Monolog">
+        <arguments>
+            <argument name="name" xsi:type="string">satshipping</argument>
+            <argument name="handlers" xsi:type="array">
+                <item name="system" xsi:type="object">Krombox\SatShipping\Logger\Handler</item>
+            </argument>
+        </arguments>
+    </virtualType>
+    <type name="Krombox\SatShipping\Cron\SyncDirectory">
+        <arguments>
+            <argument name="logger" xsi:type="object">Krombox\SatShipping\Logger\Logger</argument>
+        </arguments>
+    </type>
+    <type name="Krombox\SatShipping\Model\Api\DebugLogger">
+        <arguments>
+            <argument name="logger" xsi:type="object">Krombox\SatShipping\Logger\Logger</argument>
+        </arguments>
+    </type>
+    <type name="Krombox\SatShipping\Model\Carrier\SatShipping">
+        <arguments>
+            <argument name="logger" xsi:type="object">Krombox\SatShipping\Logger\Logger</argument>
+        </arguments>
+    </type>
+    <type name="Krombox\SatShipping\Model\Converter\CurrencyConverter">
+        <arguments>
+            <argument name="logger" xsi:type="object">Krombox\SatShipping\Logger\Logger</argument>
+        </arguments>
+    </type>
+    <type name="Krombox\SatShipping\Model\Converter\LengthConverter">
+        <arguments>
+            <argument name="logger" xsi:type="object">Krombox\SatShipping\Logger\Logger</argument>
+        </arguments>
+    </type>
+    <type name="Krombox\SatShipping\Model\Converter\WeightConverter">
+        <arguments>
+            <argument name="logger" xsi:type="object">Krombox\SatShipping\Logger\Logger</argument>
+        </arguments>
+    </type>
+    <type name="Krombox\SatShipping\Model\Rate\CargoUnitResolver">
+        <arguments>
+            <argument name="logger" xsi:type="object">Krombox\SatShipping\Logger\Logger</argument>
+        </arguments>
+    </type>
+    <type name="Krombox\SatShipping\Model\Rate\RateCalculator">
+        <arguments>
+            <argument name="logger" xsi:type="object">Krombox\SatShipping\Logger\Logger</argument>
+        </arguments>
+    </type>
+    <type name="Krombox\SatShipping\Model\Shipment\WaybillCreator">
+        <arguments>
+            <argument name="logger" xsi:type="object">Krombox\SatShipping\Logger\Logger</argument>
+        </arguments>
+    </type>
+    <type name="Krombox\SatShipping\Model\Shipment\WaybillUnitResolver">
+        <arguments>
+            <argument name="logger" xsi:type="object">Krombox\SatShipping\Logger\Logger</argument>
+        </arguments>
+    </type>
+    <type name="Krombox\SatShipping\Model\Sync\BranchSynchronizer">
+        <arguments>
+            <argument name="logger" xsi:type="object">Krombox\SatShipping\Logger\Logger</argument>
+        </arguments>
+    </type>
+    <type name="Krombox\SatShipping\Model\Sync\CitySynchronizer">
+        <arguments>
+            <argument name="logger" xsi:type="object">Krombox\SatShipping\Logger\Logger</argument>
+        </arguments>
+    </type>
+</config>

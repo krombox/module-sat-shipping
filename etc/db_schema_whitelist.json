@@ -1,0 +1,77 @@
+{
+    "quote_address": {
+        "column": {
+            "satshipping_city_ref": true,
+            "satshipping_city_name": true,
+            "satshipping_branch_ref": true,
+            "satshipping_branch_name": true,
+            "satshipping_door_address": true,
+            "satshipping_payer_type": true
+        }
+    },
+    "sales_order_address": {
+        "column": {
+            "satshipping_city_ref": true,
+            "satshipping_city_name": true,
+            "satshipping_branch_ref": true,
+            "satshipping_branch_name": true,
+            "satshipping_door_address": true,
+            "satshipping_payer_type": true
+        }
+    },
+    "krombox_satshipping_city": {
+        "column": {
+            "id": true,
+            "ref": true,
+            "rsp_ref": true,
+            "description": true,
+            "district": true,
+            "region": true,
+            "has_branch": true,
+            "has_door_delivery": true,
+            "is_active": true,
+            "updated_at": true
+        },
+        "index": {
+            "KROMBOX_SATSHIPPING_CITY_IS_ACTIVE_HAS_BRANCH_DESCRIPTION": true,
+            "KROMBOX_SATSHIPPING_CITY_DESCRIPTION": true,
+            "KROMBOX_SATSHIPPING_CITY_REGION": true,
+            "KROMBOX_SATSHIPPING_CITY_RSP_REF": true,
+            "KROMBOX_SATSHIPPING_CITY_IS_ACTIVE_UPDATED_AT": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "KROMBOX_SATSHIPPING_CITY_REF": true
+        }
+    },
+    "krombox_satshipping_branch": {
+        "column": {
+            "id": true,
+            "ref": true,
+            "city_ref": true,
+            "number": true,
+            "description": true,
+            "address": true,
+            "phone": true,
+            "delivery_phone": true,
+            "email": true,
+            "latitude": true,
+            "longitude": true,
+            "owner": true,
+            "schedule": true,
+            "limits": true,
+            "delivery_limits": true,
+            "is_active": true,
+            "updated_at": true
+        },
+        "index": {
+            "KROMBOX_SATSHIPPING_BRANCH_CITY_REF_IS_ACTIVE": true,
+            "KROMBOX_SATSHIPPING_BRANCH_DESCRIPTION": true,
+            "KROMBOX_SATSHIPPING_BRANCH_IS_ACTIVE_UPDATED_AT": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "KROMBOX_SATSHIPPING_BRANCH_REF": true
+        }
+    }
+}
